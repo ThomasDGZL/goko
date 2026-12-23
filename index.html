@@ -46,17 +46,6 @@
   #goko { left:3%; bottom:22px; width:54px; z-index:2; }
   #main { width:70px; top:-150px; left:0; z-index:3; }
 
-  #etang { position:relative; height:250px; overflow:hidden; border:2px solid var(--encre);
-           background:linear-gradient(#bfe3f5 0 48%, #4f93b8 48%); }
-  #etang svg { position:absolute; display:block; }
-  .canard { width:72px; bottom:84px; animation:flotte 2.4s ease-in-out infinite; }
-  #canard1 { left:5%; } #canard2 { left:32%; animation-delay:-1.2s; }
-  #bouchon { width:22px; right:20%; bottom:50px; transition:transform .15s; }
-  #bouchon.touche { transform:translateY(34px); }
-  #bulle { position:absolute; left:5%; right:5%; top:10px; margin:0; padding:8px 12px; min-height:66px; background:#fff;
-           border:2px solid var(--encre); line-height:1.35; }
-  @keyframes flotte { 50% { transform:translateY(5px); } }
-
   .joueur { margin-bottom:18px; }
   .joueur div { display:flex; justify-content:space-between; gap:12px; font-weight:bold; }
   .joueur span:last-child { font-variant-numeric:tabular-nums; white-space:nowrap; }
@@ -64,10 +53,6 @@
   .joueur b { display:block; height:100%; background:#2f7d53; }
   .grand { font-size:clamp(28px,8.5vw,46px); font-weight:bold; line-height:1.15; }
   #pv { width:3%; background:var(--rouge); transition:width .25s; }
-
-  #terrain { display:block; width:100%; margin-bottom:16px; border:2px solid var(--encre); background:#f0d9b0; }
-  #terrain g { transition:opacity .2s; }
-  #terrain .cache { opacity:0; }
 
   #certif { position:relative; padding:24px 18px; border:6px double var(--encre); text-align:center; background:#fff; }
   #certif .nom { margin:8px 0; font-size:clamp(48px,16vw,84px); font-weight:bold; line-height:1; }
@@ -113,26 +98,6 @@
   </section>
 
   <section hidden>
-    <h1>Épreuve de pêche à la carpe</h1>
-    <p>Tu te souviens de ta première pêche à la carpe ? On te laisse une deuxième chance. Regarde le bouchon, clique quand il plonge, et <strong>ne te laisse pas distraire par les canards</strong>.</p>
-    <div id="etang">
-      <p id="bulle" aria-live="polite">Les canards te regardent.</p>
-      <svg id="canard1" class="canard" viewBox="0 0 72 52" aria-hidden="true"><g>
-        <path d="M4 28q6 4 14 2 14-8 26 0 12 2 10 12-6 8-24 8Q8 50 4 28z" fill="#8a6a48" stroke="#17305c" stroke-width="3"/>
-        <circle cx="50" cy="16" r="12" fill="#2f7d53" stroke="#17305c" stroke-width="3"/>
-        <path d="M61 14l10 4-10 5z" fill="#f2b632" stroke="#17305c" stroke-width="2"/><circle cx="53" cy="13" r="2" fill="#fff"/></g></svg>
-      <svg id="canard2" class="canard" viewBox="0 0 72 52" aria-hidden="true"><g transform="matrix(-1 0 0 1 72 0)">
-        <path d="M4 28q6 4 14 2 14-8 26 0 12 2 10 12-6 8-24 8Q8 50 4 28z" fill="#8a6a48" stroke="#17305c" stroke-width="3"/>
-        <circle cx="50" cy="16" r="12" fill="#2f7d53" stroke="#17305c" stroke-width="3"/>
-        <path d="M61 14l10 4-10 5z" fill="#f2b632" stroke="#17305c" stroke-width="2"/><circle cx="53" cy="13" r="2" fill="#fff"/></g></svg>
-      <svg id="bouchon" viewBox="0 0 22 60" aria-hidden="true"><path d="M11 0v14" stroke="#17305c" stroke-width="3"/>
-        <circle cx="11" cy="24" r="10" fill="#fff" stroke="#17305c" stroke-width="2"/><path d="M1 24a10 10 0 0 1 20 0z" fill="#c3262e" stroke="#17305c" stroke-width="2"/></svg>
-    </div>
-    <p class="note" id="notePeche" aria-live="polite"></p>
-    <button id="ferrer">Lancer la ligne</button>
-  </section>
-
-  <section hidden>
     <h1>Épreuve de survie sur la botlane</h1>
     <p>Tu joues Caitlyn. Il te reste 3 PV. L'ennemi est presque mort. Tout va bien se passer.</p>
     <div class="joueur"><div><span>Goko (Caitlyn)</span><span id="scoreGoko">0/0/0</span></div><i><b id="pv"></b></i></div>
@@ -145,30 +110,9 @@
     </div>
     <div id="verite" hidden>
       <p>Conclusion scientifique du Ministère :</p>
-      <p class="grand">Tahm Kench &gt; Caitlyn</p>
-      <button id="rager">J'admets que Tahm Kench est supérieur</button>
+      <p class="grand">Thomas &gt; Goko</p>
+      <button id="rager">J'admets que Thomas est supérieur</button>
     </div>
-  </section>
-
-  <section hidden>
-    <h1>Épreuve de confiance sur Rust</h1>
-    <p>Tes potes ont farmé des heures pour cette base. Les roquettes coûtent cher. <strong>Ta seule mission : ne touche à rien.</strong></p>
-    <svg id="terrain" viewBox="0 0 320 180" role="img" aria-label="La base de tes potes">
-      <path d="M0 145h320v35H0z" fill="#b98d57"/>
-      <g stroke="#17305c" stroke-width="3" stroke-linejoin="round">
-        <g id="mur3"><path d="M120 35h70v36h-70z" fill="#a9b3bd"/><path d="M145 46h20v12h-20z" fill="#17305c"/></g>
-        <g id="mur2"><path d="M205 71h65v76h-65z" fill="#8d99a5"/><path d="M205 96h65M205 121h65" fill="none"/></g>
-        <g id="mur1"><path d="M105 71h100v76H105z" fill="#a9b3bd"/><path d="M142 105h26v42h-26z" fill="#6d4a2c"/></g>
-        <g id="ruines" class="cache"><path d="M95 147l18-22 16 12 20-26 22 24 24-14 18 18 26-10 34 18z" fill="#5d5f66"/></g>
-        <g id="helico" class="cache"><path d="M150 70q30-26 58 0l46-6v10l-46 8q-26 18-58-4z" fill="#c3262e"/><path d="M130 44h100M180 44v12M254 54v26" fill="none"/></g>
-        <g id="niche" class="cache"><path d="M20 105h64v42H20z" fill="#b5793f"/><path d="M10 107l42-34 42 34z" fill="#c3262e"/><path d="M38 147v-18q14-18 28 0v18z" fill="#17305c"/></g>
-      </g>
-      <g id="boum" class="cache"><path d="M160 20l16 34 36-18-14 36 40 12-38 14 18 36-38-14-14 36-16-36-38 16 16-38-40-14 40-12-16-38 36 18z" fill="#f2a52a" stroke="#c3262e" stroke-width="4"/>
-        <text x="162" y="93" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="22" fill="#17305c">BOUM</text></g>
-      <text id="nomNiche" x="52" y="168" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="13" fill="#17305c" opacity="0">Niche de Goko</text>
-    </svg>
-    <p class="note" id="noteRust" aria-live="polite"></p>
-    <button id="rust">Ne toucher à rien</button>
   </section>
 
   <section hidden>
@@ -212,7 +156,7 @@
       <p class="nom">Goko</p>
       <p class="titre">est officiellement le plus chiant de la bande</p>
       <p>Il embête tout le monde, mais n'aime pas qu'on l'embête. Il a avoué, il s'est excusé, il a été balancé 3 fois.</p>
-      <p><strong>Carpes pêchées : 0. Canards écoutés : 2.<br>Score avec Caitlyn : 0/3/0.<br>A reconnu que Tahm Kench &gt; Caitlyn.<br>Domicile : la niche.</strong></p>
+      <p><strong>Score avec Caitlyn : 0/3/0.<br>A reconnu que Thomas &gt; Goko.</strong></p>
       <p>Peine prononcée : nous supporter encore toute l'année 2027.</p>
       <p>Signé : tes potes, qui t'aiment bien quand même.</p>
       <span class="tampon">VALABLE À VIE</span>
@@ -232,7 +176,7 @@ const sections = [...document.querySelectorAll('section')];
 function etape(n) {
   sections.forEach((s, i) => s.hidden = i !== n);
   scrollTo(0, 0);
-  if (n === 6) dossier();
+  if (n === 4) dossier();
 }
 
 // 1. Le bouton « Non » s'enfuit, puis devient un « Oui »
@@ -294,39 +238,7 @@ $('excuse').oninput = e => {
 };
 $('envoyer').onclick = () => etape(3);
 
-// 4. La pêche : la carpe part toujours pendant que les canards parlent
-const parties = [
-  [['Coin coin ?', 'Tu crois que Goko nous comprend ?'], ['Coin.', 'Non, mais il en parle à tout le monde.'],
-    'Trop tard. Tu écoutais les canards.'],
-  [['Coin coin coin.', 'Il pêche, là ?'], ['Coin coin.', 'Non, il regarde son téléphone.'],
-    'Trop tard. La carpe a eu le temps de lire tes messages.'],
-  [['Coin ?', 'Et ses potes, il les balance loin ?'], ['Coin coin !', 'Oui. Même nous, on le trouve chiant.'],
-    'Trop tard. Zéro carpe. Mais au moins, maintenant tu sais ce que disent les canards.']];
-let partie = 0, clicPeche = null;
-$('ferrer').onclick = async () => {
-  if (clicPeche) return clicPeche();
-  if (partie === parties.length) return etape(4);
-  const [a, b, fin] = parties[partie++], n = $('notePeche');
-  $('ferrer').textContent = 'Ferrer !';
-  n.textContent = 'Ça ne mord pas encore...';
-  clicPeche = () => n.textContent = 'Trop tôt ! Patience.';
-  for (const [i, [cri, sens]] of [a, b].entries()) {
-    $('bulle').textContent = `Canard ${i + 1} : « ${cri} » (traduction : « ${sens} »)`;
-    await pause(3000);
-  }
-  $('bouchon').classList.add('touche');
-  n.textContent = 'ÇA MORD !';
-  await new Promise(ok => { clicPeche = ok; setTimeout(ok, 1500); });
-  $('bouchon').classList.remove('touche');
-  n.textContent = fin;
-  $('ferrer').disabled = true;
-  await pause(900);
-  $('ferrer').disabled = false;
-  $('ferrer').textContent = partie === parties.length ? 'Abandonner la pêche' : 'Relancer la ligne';
-  clicPeche = null;
-};
-
-// 5. League of Legends : les trois choix finissent mal
+// 4. League of Legends : les trois choix finissent mal
 let morts = 0, kills = 0;
 $('choixLol').onclick = async e => {
   const b = e.target.closest('button');
@@ -344,45 +256,9 @@ $('choixLol').onclick = async e => {
   $('pv').style.width = '3%';
   tous.forEach(x => x.disabled = !!x.dataset.fait);
 };
-$('rager').onclick = () => etape(5);
+$('rager').onclick = () => etape(4);
 
-// 6. Rust : il fait tout péter, puis il va à la niche
-const degats = [
-  ['mur3', 'Tu as pris le lance-roquettes. Pourquoi tu as pris le lance-roquettes ?', 'Reposer le lance-roquettes'],
-  ['mur2', 'Tu as aussi pris TOUTES les roquettes. Et tu les as toutes tirées.', 'S\'éloigner de l\'hélicoptère'],
-  ['mur1', 'Tu as crashé l\'hélicoptère sur la base. NOTRE base.', 'Dire que c\'est pas moi']];
-let boums = 0;
-$('rust').onclick = async () => {
-  if (boums > degats.length) return etape(6);
-  const b = $('rust');
-  if (boums === degats.length) {
-    boums++;
-    $('niche').classList.remove('cache');
-    $('nomNiche').setAttribute('opacity', 1);
-    $('noteRust').textContent = 'Il n\'y a plus de base, mais on t\'a construit une niche. Au pied, Goko.';
-    b.textContent = 'Aller à la niche';
-    return;
-  }
-  const [mur, texte, suite] = degats[boums++];
-  b.disabled = true;
-  if (boums === 3) {
-    $('helico').classList.remove('cache');
-    $('helico').animate([{ transform: 'translate(120px,-90px)' }, { transform: 'translate(-20px,20px) rotate(8deg)' }], { duration: 900, easing: 'ease-in' });
-    await pause(900);
-    $('helico').classList.add('cache');
-  }
-  $('boum').classList.remove('cache');
-  $(mur).classList.add('cache');
-  if (boums === 3) $('ruines').classList.remove('cache');
-  $('terrain').animate([{ transform: 'translateX(-7px)' }, { transform: 'translateX(7px)' }, { transform: 'none' }], { duration: 110, iterations: 3 });
-  $('noteRust').textContent = texte;
-  await pause(900);
-  $('boum').classList.add('cache');
-  b.textContent = suite;
-  b.disabled = false;
-};
-
-// 7. Le chargement qui repart en arrière
+// 5. Le chargement qui repart en arrière
 async function dossier() {
   const suite = [[18, 'Lecture de tes excuses...', 1300], [46, 'Audition des victimes... il y en a beaucoup.', 1900],
     [83, 'Calcul de la distance totale des lancers...', 1700], [99, 'Presque fini !', 3200],
@@ -394,10 +270,10 @@ async function dossier() {
     $('etat').textContent = texte;
     await pause(ms);
   }
-  etape(7);
+  etape(5);
 }
 
-// 8. Goko marche vers le camping-car et se fait balancer
+// 6. Goko marche vers le camping-car et se fait balancer
 const moqueries = ['Balancé ! Ça fait quoi ?', 'Encore ! Tu commences à comprendre ?', 'Et de trois. Tes potes sont vengés.'];
 let pos = 3, lancers = 0;
 $('avancer').onclick = async () => {
@@ -426,12 +302,12 @@ $('avancer').onclick = async () => {
     await pause(900);
     s.animate([{ transform: 'translateY(6px)' }, { transform: 'translateY(-4px)' }, { transform: 'none' }], 220);
     $('noteScene').textContent = moqueries[lancers++];
-    if (lancers === 3) { await pause(2200); etape(8); }
+    if (lancers === 3) { await pause(2200); etape(6); }
   }
   b.disabled = false;
 };
 
-// 9. La contestation ne sert à rien
+// 7. La contestation ne sert à rien
 const refus = ['Contestation rejetée.', 'Rejetée aussi. Le juge est un pote que tu as balancé.',
   'Chaque réclamation prolonge le certificat de 10 ans.', 'Tu vois que tu n\'aimes pas qu\'on t\'embête.',
   'On peut faire ça toute la journée.'];
